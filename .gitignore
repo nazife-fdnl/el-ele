@@ -42,3 +42,7 @@ next-env.d.ts
 
 # Yerel yedekler
 /_yedek
+!.env.example
+
+# Yerel araç ayarları
+.claude/

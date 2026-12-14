@@ -7,7 +7,7 @@ import { Back, Page, Title } from '@/components/ui';
 import RequestCard from '@/components/RequestCard';
 import { useRequests } from '@/lib/useRequests';
 import { needEmoji } from '@/lib/needs';
-import { calcDistanceKm } from '@/lib/geo';
+import { calcDistanceKm, approximateLocation } from '@/lib/geo';
 import { getLocationIfGranted } from '@/lib/location';
 import { Coords } from '@/lib/types';
 
@@ -32,8 +32,8 @@ export default function Harita() {
     () =>
       shown.map((r) => ({
         id: r.id,
-        lat: r.location.lat,
-        lng: r.location.lng,
+        lat: approximateLocation(r.id, r.location).lat,
+        lng: approximateLocation(r.id, r.location).lng,
         color: r.type === 'need' ? (r.urgency === 'kritik' ? '#991B1B' : '#D32F2F') : '#15803D',
         text: r.needs[0] ? needEmoji(r.needs[0]) : '',
         size: r.urgency === 'kritik' ? 38 : 32,
@@ -73,6 +73,9 @@ export default function Harita() {
         </button>
       </div>
 
+      {mode === 'harita' ? (
+        <p className="text-[13px] text-muted">Konumlar haritada yaklaşık gösterilir (~300 m).</p>
+      ) : null}
       {mode === 'harita' ? (
         <div className="relative">
           <LeafletMap points={points} center={me ?? { lat: 39.0, lng: 35.2 }} zoom={me ? 12 : 6} user={me} onSelect={setSelected} className="h-[62vh]" />

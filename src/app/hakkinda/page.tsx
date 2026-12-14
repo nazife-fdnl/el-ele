@@ -18,7 +18,7 @@ const SECTIONS: LegalSection[] = [
   {
     title: 'Hangi bilgilerin, kime gösterilir?',
     items: [
-      'Konum: Yardım talebi ya da yardım teklifi oluştururken paylaştığın konum (ya da seçtiğin ilin merkezi), ilanınla birlikte haritada ve listelerde diğer kullanıcılara gösterilir. Konum yalnızca sen istediğinde alınır; arka planda takip edilmez. İzin vermezsen ilini listeden seçebilirsin; konum IP adresinden tahmin edilmez.',
+      'Konum: Yardım talebi ya da yardım teklifi oluştururken paylaştığın konum (ya da seçtiğin ilin merkezi), ilanınla birlikte haritada ve listelerde diğer kullanıcılara gösterilir. Haritada konumun birkaç yüz metre kaydırılarak, yaklaşık gösterilir. Konum yalnızca sen istediğinde alınır; arka planda takip edilmez. İzin vermezsen ilini listeden seçebilirsin; konum IP adresinden tahmin edilmez.',
       'Telefon numarası: Paylaşmak zorunlu değildir. Paylaşırsan numaran listelerde görünmez; ilanındaki “Ara” düğmesine basan kullanıcıya gösterilir.',
       'Not, kan grubu ve alerji: Yazmak zorunlu değildir. Yazarsan ilanınla birlikte diğer kullanıcılara gösterilir.',
       'Acil Buton: Basıp iptal etmezsen konumunla birlikte “kritik” öncelikli bir yardım talebi açılır ve diğer kullanıcılara gösterilir.',
